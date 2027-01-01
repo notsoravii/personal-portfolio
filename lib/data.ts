@@ -12,6 +12,7 @@ export const sections = [
   { id: "open-source", label: "Open source" },
   { id: "experience", label: "Experience" },
   { id: "research", label: "Research" },
+  { id: "blog", label: "Blog" },
   { id: "recognition", label: "Recognition" },
   { id: "stack", label: "Stack" },
 ];
@@ -60,7 +61,7 @@ export const upstream = [
   { name: "Stanza", by: "Stanford NLP", repo: "stanfordnlp/stanza", landed: 1 },
 ];
 
-// Word for word from GitHub.
+// The ones with a link are word for word from GitHub. The rest are messages, tidied for grammar only.
 export const quotes = [
   {
     text: "Found by @notsoravii in #5885 and reported in #3454; rebuilt here from the description.",
@@ -85,6 +86,21 @@ export const quotes = [
     name: "Teknium",
     role: "Hermes Agent",
     href: "https://github.com/NousResearch/hermes-agent/pull/176663#issuecomment-8147819154",
+  },
+  {
+    text: "Congratulations, really, on everything you’ve earned. You’re mind-blowing!",
+    name: "Vedika",
+    role: "Message on LinkedIn",
+  },
+  {
+    text: "Wow, you must’ve been a pretty stacked dev. Do you have a blog, or somewhere I can read more about you?",
+    name: "Kathryn",
+    role: "Message on Instagram",
+  },
+  {
+    text: "Keep cooking!",
+    name: "Shobhit Agnihotri",
+    role: "AI Engineer, on LinkedIn",
   },
 ];
 

@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-export type Said = { text: string; name: string; role: string; href: string };
+export type Said = { text: string; name: string; role: string; href?: string };
 
 function Row({ items, mark, reverse }: { items: Said[]; mark: string; reverse?: boolean }) {
   // The second copy only makes the loop seamless, so it is hidden from readers and the keyboard.
@@ -9,7 +9,7 @@ function Row({ items, mark, reverse }: { items: Said[]; mark: string; reverse?: 
       {[false, true].map((copy) => (
         <ul key={String(copy)} inert={copy}>
           {items.map((s) => (
-            <li key={s.href}>
+            <li key={s.text}>
               <a href={s.href}>
                 <blockquote>
                   “{s.text.split(mark).map((part, i) => <Fragment key={i}>{i > 0 && <mark>{mark}</mark>}{part}</Fragment>)}”

@@ -1,13 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Clock } from "../components/clock";
+import { Header } from "../components/header";
 import { Mark } from "../components/mark";
 import { Item, List, Reveal } from "../components/motion";
 import { Palette } from "../components/palette";
 import { Pulls } from "../components/pulls";
 import { Strips } from "../components/strip";
-import { ThemeToggle } from "../components/theme-toggle";
 import { credits, experience, featured, landed, more, proposed, quotes, recognition, sections, stack, upstream, user } from "../lib/data";
 import { logos } from "../lib/logos";
+import { day, posts } from "../lib/posts";
 import { getCalendar, getPullState, getStars, type Calendar } from "../lib/github";
 
 // Next.js adds the base path to its own links, but not to image addresses.
@@ -75,6 +77,7 @@ export default async function Page() {
   const commands = [
     ...sections.map((s) => ({ label: s.label, group: "Section", href: `#${s.id}` })),
     ...[...featured, ...more].map((p) => ({ label: p.name, group: "Project", href: p.href })),
+    ...posts.map((p) => ({ label: p.title, group: "Blog", href: asset(`/blog/${p.slug}`) })),
     { label: "Read the paper on AI bias", group: "Research", href: PAPER },
     { label: "GitHub", group: "Contact", href: profile },
     { label: "Email", group: "Contact", href: `mailto:${user.email}` },
@@ -82,20 +85,12 @@ export default async function Page() {
 
   return (
     <>
-      <header className="line top">
-        <div className="frame">
-          <a href="#main" className="logo" aria-label={`${user.name}, back to top`}>
-            <svg viewBox="0 0 9 5" width="45" height="25" aria-hidden="true">
-              <path fill="currentColor" d="M0 0h3v1H1v1h2v1H1v2H0zM3 1h1v1H3zM2 3h1v1H2zM3 4h1v1H3zM5 0h3v1H6v1h2v1H6v2H5zM8 1h1v1H8z" />
-            </svg>
-          </a>
-          <nav aria-label="Sections">
-            {sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.label}</a>)}
-          </nav>
-          <Palette items={commands} />
-          <ThemeToggle />
-        </div>
-      </header>
+      <Header href="#main" label="back to top">
+        <nav aria-label="Sections">
+          {sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.label}</a>)}
+        </nav>
+        <Palette items={commands} />
+      </Header>
 
       <main id="main">
         <div className="line hero">
@@ -211,6 +206,16 @@ export default async function Page() {
               <p className="meta">Review paper, 2026, preprint on Figshare</p>
               <p>Where bias in AI comes from, how it affects people, and what reduces it, with cases such as hiring tools.</p>
             </Item>
+          </List>
+        </Band>
+
+        <Band id="blog" title="Blog">
+          <List className="grid">
+            {posts.map((p) => (
+              <Item key={p.slug}>
+                <Link href={`/blog/${p.slug}`}><strong>{p.title}</strong><span>{day(p.date)}</span><span>{p.text}</span></Link>
+              </Item>
+            ))}
           </List>
         </Band>
 
