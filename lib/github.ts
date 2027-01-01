@@ -13,8 +13,11 @@ export function parseCalendar(html: string): Calendar | null {
 }
 
 async function get(url: string) {
+  // The workflow's own token, for GitHub's API only: shared runners often run out of anonymous requests.
+  const token = url.startsWith("https://api.github.com/") && process.env.GITHUB_TOKEN;
+  const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
   try {
-    const res = await fetch(url, { next: { revalidate: DAY }, signal: AbortSignal.timeout(8000) });
+    const res = await fetch(url, { headers, next: { revalidate: DAY }, signal: AbortSignal.timeout(8000) });
     return res.ok ? res : null;
   } catch {
     return null;

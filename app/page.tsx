@@ -10,8 +10,8 @@ import { credits, experience, featured, landed, more, proposed, quotes, recognit
 import { logos } from "../lib/logos";
 import { getCalendar, getPullState, getStars, type Calendar } from "../lib/github";
 
-export const revalidate = 86400;
-
+// Next.js adds the base path to its own links, but not to image addresses.
+const asset = (path: string) => (process.env.BASE_PATH ?? "") + path;
 const handle = `@${user.github}`;
 const profile = `https://github.com/${user.github}`;
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
@@ -107,7 +107,7 @@ export default async function Page() {
               press a block,<br />it plays a note
             </p>
             <div className="who">
-              <Image src="/avatar.webp" alt="" width={160} height={160} priority />
+              <Image src={asset("/avatar.webp")} alt="" width={160} height={160} priority />
               <div>
                 <h1>{user.name}</h1>
                 <p>{user.tagline}</p>
@@ -163,7 +163,7 @@ export default async function Page() {
             {featured.map((p) => (
               <Item key={p.name}>
                 <a href={p.href}>
-                  <Image src={p.image} alt="" width={1280} height={800} sizes="(max-width: 640px) 100vw, 368px" />
+                  <Image src={asset(p.image)} alt="" width={1280} height={800} sizes="(max-width: 640px) 100vw, 368px" />
                   <strong>{p.name}</strong>
                   <span>{p.text}</span>
                 </a>
@@ -187,7 +187,7 @@ export default async function Page() {
             {experience.map((e) => (
               <Item key={e.company}>
                 <div className="award">
-                  <img src={e.logo} alt="" width={32} height={40} />
+                  <img src={asset(e.logo)} alt="" width={32} height={40} />
                   <div>
                     <h3>{e.role}</h3>
                     <p className="meta">{e.company}, {e.type.toLowerCase()}</p>
@@ -219,7 +219,7 @@ export default async function Page() {
             {recognition.map((r) => (
               <Item key={r.name}>
                 <div className="award">
-                  <img src={r.logo} alt="" width={32} height={40} />
+                  <img src={asset(r.logo)} alt="" width={32} height={40} />
                   <div>
                     <h3>{r.name}</h3>
                     <p className="meta">{r.result}</p>
