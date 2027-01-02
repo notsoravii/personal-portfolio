@@ -7,10 +7,11 @@ import { Item, List, Reveal } from "../components/motion";
 import { Palette } from "../components/palette";
 import { Pulls } from "../components/pulls";
 import { Strips } from "../components/strip";
-import { contributing, credits, experience, featured, landed, more, proposed, quotes, recognition, sections, stack, upstream, user } from "../lib/data";
+import { contributing, credits, experience, featured, more, quotes, recognition, sections, stack, upstream, user } from "../lib/data";
 import { logos } from "../lib/logos";
 import { day, posts } from "../lib/posts";
-import { getCalendar, getPullState, getStars, type Calendar } from "../lib/github";
+import { getCalendar, getStars, type Calendar } from "../lib/github";
+import { getPulls } from "../lib/pulls";
 
 // Next.js adds the base path to its own links, but not to image addresses.
 const asset = (path: string) => (process.env.BASE_PATH ?? "") + path;
@@ -62,17 +63,11 @@ function Graph({ calendar }: { calendar: Calendar }) {
 }
 
 export default async function Page() {
-  const [calendar, stars, states] = await Promise.all([
+  const [calendar, stars, { merged, open }] = await Promise.all([
     getCalendar(user.github),
     Promise.all(upstream.map((u) => getStars(u.repo))),
-    Promise.all(proposed.map((p) => getPullState(p.repo, p.number))),
+    getPulls(),
   ]);
-  const pulls = proposed.map((p, i) => ({ ...p, state: states[i] }));
-  const merged = [...landed, ...pulls.filter((p) => p.state === "merged").map((p) => ({ ...p, credit: "author" }))];
-  // No answer from GitHub means no claim about review.
-  const open = pulls
-    .filter((p) => p.state === "open" || p.state === null)
-    .map((p) => ({ ...p, tag: p.state ? "in review" : "proposed" }));
 
   const commands = [
     ...sections.map((s) => ({ label: s.label, group: "Section", href: `#${s.id}` })),
@@ -181,8 +176,8 @@ export default async function Page() {
               ))}
             </ul>
           </div>
-          <Pulls merged={merged} open={open} />
-          <p className="more"><a className="button" href={`${profile}/open-source-contributions`}>Every pull request <span aria-hidden="true">→</span></a></p>
+          <Pulls merged={merged} open={open} limit={3} />
+          <p className="more"><Link className="button" href="/open-source">See all {merged.length + open.length} <span aria-hidden="true">→</span></Link></p>
         </Band>
 
         <Band id="experience" title="Experience">

@@ -132,6 +132,7 @@ export const landed = [
 export const proposed = [
   { repo: "NousResearch/hermes-agent", number: 181520, text: "Attach shell scripts, LaTeX and CSV files as text" },
   { repo: "firecrawl/firecrawl-mcp-server", number: 926, text: "Tools work when the API address is set but blank" },
+  { repo: "garrytan/gstack", number: 6053, text: "Ask before a Docker command that deletes saved data" },
   { repo: "nextjs/adapter-vercel", number: 213, text: "Keep the anchor and skip external rewrites" },
   { repo: "nextjs/adapter-vercel", number: 211, text: "Leave out the images config when it is not used" },
   { repo: "OpenHands/OpenHands", number: 21058, text: "Keep the agent and model picker on screen on a phone" },

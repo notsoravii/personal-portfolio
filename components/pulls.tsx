@@ -12,7 +12,8 @@ const pop = {
   show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 420, damping: 20, delay: 0.25 } },
 } as const;
 
-export function Pulls({ merged, open }: { merged: Pull[]; open: Pull[] }) {
+// The headings count every pull request, also when `limit` shows only the first few.
+export function Pulls({ merged, open, limit }: { merged: Pull[]; open: Pull[]; limit?: number }) {
   const [active, setActive] = useState<string | null>(null);
 
   function row(p: Pull, isMerged: boolean) {
@@ -47,11 +48,11 @@ export function Pulls({ merged, open }: { merged: Pull[]; open: Pull[] }) {
   return (
     <div className="pulls" onPointerLeave={() => setActive(null)}>
       <h3 className="merged-title">Merged <span>{merged.length}</span></h3>
-      <List className="merged">{merged.map((p) => row(p, true))}</List>
+      <List className="merged">{merged.slice(0, limit).map((p) => row(p, true))}</List>
       {open.length > 0 && (
         <>
           <h3>In review <span>{open.length}</span></h3>
-          <List>{open.map((p) => row(p, false))}</List>
+          <List>{open.slice(0, limit).map((p) => row(p, false))}</List>
         </>
       )}
     </div>
