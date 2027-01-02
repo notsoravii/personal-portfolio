@@ -81,18 +81,6 @@ export const quotes = [
     href: "https://github.com/NousResearch/hermes-agent/pull/176663#issuecomment-8087595279",
   },
   {
-    text: "Your fix is on main with #180029 (2547c2d6b5), with your authorship kept and credit in the PR.",
-    name: "Teknium",
-    role: "Hermes Agent",
-    href: "https://github.com/NousResearch/hermes-agent/pull/176664#issuecomment-8242908217",
-  },
-  {
-    text: "Your change is now on main as part of #178029 (merged as 6a52c0a7f4), with your commits and authorship kept: the HTML preview shows in windows and phones narrower than 1024px.",
-    name: "Teknium",
-    role: "Hermes Agent",
-    href: "https://github.com/NousResearch/hermes-agent/pull/176663#issuecomment-8147819154",
-  },
-  {
     text: "Congratulations, really, on everything you’ve earned. You’re mind-blowing!",
     name: "Vedika",
     role: "Message on LinkedIn",
@@ -107,13 +95,21 @@ export const quotes = [
     name: "Shobhit Agnihotri",
     role: "AI Engineer, on LinkedIn",
   },
+  {
+    text: "Great work on MemStack’s memory and context. Waiting for this!",
+    name: "Christy",
+    role: "AI/ML Engineer in California",
+  },
+  {
+    text: "So amazing! Give me the link and a tutorial, bro.",
+    name: "Nikhil",
+    role: "On my Qwen experiment",
+  },
 ];
 
 export const credits = [
-  { text: "Rebuilt from #5884 by @notsoravii, with @Barack-zero-to-one; reported in #3456.", name: "Garry Tan", role: "gstack #5967", href: "https://github.com/garrytan/gstack/pull/5967" },
-  { text: "The search row builds on #176661 by @notsoravii (co-author).", name: "Teknium", role: "Hermes Agent #180818", href: "https://github.com/NousResearch/hermes-agent/pull/180818" },
-  { text: "Rebuilt from #5904 by @ferqis, with @notsoravii and @Barack-zero-to-one", name: "Garry Tan", role: "gstack #5965", href: "https://github.com/garrytan/gstack/pull/5965" },
-  { text: "Salvage of #176664 by @notsoravii.", name: "Teknium", role: "Hermes Agent #180029", href: "https://github.com/NousResearch/hermes-agent/pull/180029" },
+  { text: "The search row builds on #176661 by @notsoravii (co-author).", name: "Teknium", role: "Cofounder of Nous Research and lead engineer of Hermes Agent, in #180818", href: "https://github.com/NousResearch/hermes-agent/pull/180818" },
+  { text: "Salvage of #176664 by @notsoravii.", name: "Teknium", role: "Cofounder of Nous Research and lead engineer of Hermes Agent, in #180029", href: "https://github.com/NousResearch/hermes-agent/pull/180029" },
 ];
 
 // `number` is the pull request that reached main. Where a maintainer rebuilt my

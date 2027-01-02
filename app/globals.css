@@ -106,11 +106,11 @@ kbd { padding: 0 5px; font: 12px/20px var(--font-sans); color: var(--dim); backg
 .strips input { accent-color: var(--fg); }
 .strip { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); }
 .strip + .strip { border-top: 1px solid var(--rule); }
-.strip ul { display: flex; flex: none; animation: slide 84s linear infinite; }
-.strip.reverse ul { animation-direction: reverse; animation-duration: 40s; }
+.strip ul { display: flex; flex: none; min-width: 100%; animation: slide 84s linear infinite; }
+.strip.reverse ul { animation-direction: reverse; animation-duration: 26s; }
 .strip:is(:hover, :focus-within) ul, .strips:has(:checked) ul { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-100%); } }
-.strip li { width: 340px; border-right: 1px solid var(--rule); }
+.strip li { flex: 1 0 auto; width: 340px; border-right: 1px solid var(--rule); }
 .strip.reverse li { width: 300px; }
 .strip a { display: flex; flex-direction: column; height: 100%; padding: 16px; text-decoration: none; }
 .strip a[href]:hover { background: var(--soft); }
