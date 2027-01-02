@@ -119,6 +119,14 @@ kbd { padding: 0 5px; font: 12px/20px var(--font-sans); color: var(--dim); backg
 .strip mark { padding: 0 4px; color: inherit; background: color-mix(in oklab, var(--glow) 24%, transparent); }
 .strip span { font-size: 13.5px; color: var(--dim); }
 
+/* Organisations, as GitHub shows them */
+.orgs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px var(--pad); border-bottom: 1px solid var(--rule); }
+.orgs h3 { font-size: 14px; letter-spacing: 0; }
+.orgs ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.orgs a { display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--rule); border-radius: 6px; }
+.orgs a:hover { background: var(--soft); }
+.orgs img { border-radius: 5px; }
+
 /* Pull requests */
 .pulls h3 { padding: 8px var(--pad); font-size: 14px; letter-spacing: 0; border-bottom: 1px solid var(--rule); }
 .pulls h3 span { margin-left: 4px; font: 400 13px var(--font-mono); color: var(--dim); }

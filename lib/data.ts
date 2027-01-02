@@ -61,6 +61,11 @@ export const upstream = [
   { name: "Stanza", by: "Stanford NLP", repo: "stanfordnlp/stanza", landed: 1 },
 ];
 
+export const contributing = [
+  { login: "NousResearch", logo: "/nousresearch.png" },
+  { login: "firecrawl", logo: "/firecrawl.png" },
+];
+
 // The ones with a link are word for word from GitHub. The rest are messages, tidied for grammar only.
 export const quotes = [
   {
@@ -126,6 +131,7 @@ export const landed = [
 // Their state is read from GitHub, so a closed one drops off by itself.
 export const proposed = [
   { repo: "NousResearch/hermes-agent", number: 181520, text: "Attach shell scripts, LaTeX and CSV files as text" },
+  { repo: "firecrawl/firecrawl-mcp-server", number: 926, text: "Tools work when the API address is set but blank" },
   { repo: "nextjs/adapter-vercel", number: 213, text: "Keep the anchor and skip external rewrites" },
   { repo: "nextjs/adapter-vercel", number: 211, text: "Leave out the images config when it is not used" },
   { repo: "OpenHands/OpenHands", number: 21058, text: "Keep the agent and model picker on screen on a phone" },

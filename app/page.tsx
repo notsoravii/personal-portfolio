@@ -7,7 +7,7 @@ import { Item, List, Reveal } from "../components/motion";
 import { Palette } from "../components/palette";
 import { Pulls } from "../components/pulls";
 import { Strips } from "../components/strip";
-import { credits, experience, featured, landed, more, proposed, quotes, recognition, sections, stack, upstream, user } from "../lib/data";
+import { contributing, credits, experience, featured, landed, more, proposed, quotes, recognition, sections, stack, upstream, user } from "../lib/data";
 import { logos } from "../lib/logos";
 import { day, posts } from "../lib/posts";
 import { getCalendar, getPullState, getStars, type Calendar } from "../lib/github";
@@ -173,6 +173,14 @@ export default async function Page() {
         </Band>
 
         <Band id="open-source" title="Open source" count={merged.length + open.length}>
+          <div className="orgs">
+            <h3>Contributing to</h3>
+            <ul>
+              {contributing.map((o) => (
+                <li key={o.login}><a href={`https://github.com/${o.login}`}><img src={asset(o.logo)} alt="" width={24} height={24} />@{o.login}</a></li>
+              ))}
+            </ul>
+          </div>
           <Pulls merged={merged} open={open} />
           <p className="more"><a className="button" href={`${profile}/open-source-contributions`}>Every pull request <span aria-hidden="true">→</span></a></p>
         </Band>
